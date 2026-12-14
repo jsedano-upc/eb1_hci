@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Salud al Día: Plataforma accesible de reservas médicas, campañas familiares y atención rápida." />
+  <title>Salud al Día | Atención Médica Clara y Accesible</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ENCABEZADO Y NAVEGACIÓN PRINCIPAL (30% VERDE SECUNDARIO) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#FFFFFF" />
+            <path d="M14 7H18V14H25V18H18V25H14V18H7V14H14V7Z" fill="#166534" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Salud al Día</h1>
+          <p class="brand-subtitle">Turnos médicos rápidos, claros y sin filas</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Perfiles de atención">
+        <div class="tablist" role="tablist">
+          <button
+            type="button"
+            class="tab-btn active"
+            role="tab"
+            id="tab-ocupados"
+            aria-selected="true"
+            aria-controls="panel-ocupados"
+            data-target="panel-ocupados"
+          >
+            <span class="tab-badge">1</span>
+            Pacientes Ocupados
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-familias"
+            aria-selected="false"
+            aria-controls="panel-familias"
+            data-target="panel-familias"
+          >
+            <span class="tab-badge">2</span>
+            Padres y Cuidadores
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-mayores"
+            aria-selected="false"
+            aria-controls="panel-mayores"
+            data-target="panel-mayores"
+          >
+            <span class="tab-badge">3</span>
+            Adultos Mayores - Reserva Fácil
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL (60% BLANCO DOMINANTE) -->
+  <main id="main-content" class="container main-container">
+
+    <!-- =================================================================== -->
+    <!-- VISTA 1: PACIENTES OCUPADOS                                         -->
+    <!-- =================================================================== -->
+    <section
+      id="panel-ocupados"
+      class="view-section active"
+      role="tabpanel"
+      aria-labelledby="tab-ocupados"
+    >
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Atención Express · Sin esperas innecesarias</span>
+          <h2>Reserva tu chequeo o consulta en menos de 1 minuto</h2>
+          <p class="section-lead">
+            Compara tiempos de traslado, espera en sala y copago exacto en tiempo real según tu sede y fecha.
+          </p>
+        </div>
+      </div>
+
+      <!-- MÓDULO DE IA: RECOMENDADOR DE CHEQUEO PREVENTIVO (30% VERDE) -->
+      <aside class="ai-module" aria-labelledby="ai-module-title">
+        <div class="ai-module-top">
+          <div class="ai-title-wrap">
+            <span class="ai-tag">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="currentColor" />
+              </svg>
+              Sugerido por IA
+            </span>
+            <h3 id="ai-module-title">Recomendador de Chequeo Preventivo</h3>
+          </div>
+          <span class="ai-specialty-pill" id="ai-specialty-badge">Medicina Preventiva</span>
+        </div>
+
+        <div class="ai-recommendation-box">
+          <h4 id="ai-rec-title">Chequeo Preventivo Ejecutivo + Perfil Metabólico (40 min)</h4>
+          <p id="ai-rec-desc">
+            Incluye evaluación médica integral, control de presión arterial, glucosa en ayunas y perfil lipídico en una sola visita.
+          </p>
+        </div>
+
+        <div class="ai-actions">
+          <button
+            type="button"
+            class="btn btn-green-outline"
+            id="btn-ai-why"
+            aria-expanded="false"
+            aria-controls="ai-why-panel"
+          >
+            ¿Por qué esta sugerencia?
+          </button>
+          <button
+            type="button"
+            class="btn btn-green-outline"
+            id="btn-ai-edit"
+            aria-expanded="false"
+            aria-controls="ai-edit-panel"
+          >
+            Editar respuestas
+          </button>
+          <button
+            type="button"
+            class="btn btn-green-solid"
+            id="btn-ai-search"
+          >
+            Buscar especialidad
+          </button>
+        </div>
+
+        <!-- Panel desplegable: Criterios usados por la IA -->
+        <div id="ai-why-panel" class="ai-subpanel" hidden>
+          <h5>Criterios utilizados para esta recomendación:</h5>
+          <ul id="ai-criteria-list" class="criteria-list">
+            <li><strong>Rango de edad (30 - 44 años):</strong> Se prioriza tamizaje cardiovascular y metabólico temprano.</li>
+            <li><strong>Jornada sedentaria (&gt; 8 horas diarias):</strong> Mayor relevancia de control de glucosa, colesterol y ergonomía postural.</li>
+            <li><strong>Último chequeo preventivo (&gt; 12 meses):</strong> Intervalo recomendado cumplido para evaluación anual.</li>
+          </ul>
+        </div>
+
+        <!-- Panel desplegable: Editar respuestas -->
+        <form id="ai-edit-panel" class="ai-subpanel ai-edit-form" hidden>
+          <h5>Personaliza tus datos para recalcular la sugerencia:</h5>
+          <div class="ai-form-grid">
+            <div class="form-group">
+              <label for="ai-age-range">Tu rango de edad</label>
+              <select id="ai-age-range" class="form-control">
+                <option value="18-29">18 a 29 años</option>
+                <option value="30-44" selected>30 a 44 años</option>
+                <option value="45-59">45 a 59 años</option>
+                <option value="60+">60 años a más</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ai-work-style">Actividad diaria</label>
+              <select id="ai-work-style" class="form-control">
+                <option value="sedentario" selected>Trabajo de oficina / sedentario (&gt;8h)</option>
+                <option value="mixto">Actividad física moderada</option>
+                <option value="estres">Alta carga laboral / poco sueño</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ai-last-check">Último chequeo médico</label>
+              <select id="ai-last-check" class="form-control">
+                <option value="mas-12" selected>Hace más de 1 año</option>
+                <option value="6-12">Entre 6 y 12 meses</option>
+                <option value="nunca">No recuerdo / Nunca</option>
+              </select>
+            </div>
+          </div>
+          <div class="ai-edit-footer">
+            <button type="submit" class="btn btn-green-solid">Actualizar recomendación</button>
+          </div>
+        </form>
+      </aside>
+
+      <!-- FILTROS INTERACTIVOS EN TIEMPO REAL -->
+      <section class="filters-bar" aria-label="Filtros de búsqueda en tiempo real">
+        <div class="filter-group">
+          <label for="filter-sede">Sede médica</label>
+          <select id="filter-sede" class="form-control">
+            <option value="todas">Todas las sedes disponibles</option>
+            <option value="Miraflores">Sede Miraflores (Av. Larco)</option>
+            <option value="San Isidro">Sede San Isidro (Centro Empresarial)</option>
+            <option value="Surco">Sede Santiago de Surco (Chacarilla)</option>
+            <option value="Los Olivos">Sede Los Olivos (Av. Carlos Izaguirre)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-fecha">Fecha de atención</label>
+          <input type="date" id="filter-fecha" class="form-control" />
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-especialidad">Especialidad</label>
+          <select id="filter-especialidad" class="form-control">
+            <option value="todas">Todas las especialidades</option>
+            <option value="Medicina Preventiva">Medicina Preventiva</option>
+            <option value="Cardiología">Cardiología</option>
+            <option value="Medicina General">Medicina General</option>
+            <option value="Laboratorio Clínico">Laboratorio Clínico</option>
+          </select>
+        </div>
+
+        <div class="quick-dates" role="group" aria-label="Accesos rápidos de fecha">
+          <button type="button" class="chip-btn active" data-day-offset="0">Hoy</button>
+          <button type="button" class="chip-btn" data-day-offset="1">Mañana</button>
+          <button type="button" class="chip-btn" data-day-offset="3">En 3 días</button>
+        </div>
+      </section>
+
+      <!-- BANNER DE CONFIRMACIÓN DE CITA (VISTA 1) -->
+      <div id="ocupados-confirmation" class="confirmation-banner" role="status" aria-live="polite" hidden></div>
+
+      <!-- TARJETAS DE CENTROS DE SALUD -->
+      <div class="results-meta">
+        <p id="centers-count" aria-live="polite">Mostrando 4 centros disponibles</p>
+        <span class="live-indicator"><span class="pulse-dot"></span> Tiempos recalculados en vivo</span>
+      </div>
+
+      <div id="centers-grid" class="centers-grid">
+        <!-- Renderizado dinámico por script.js -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 2: PADRES Y CUIDADORES - CAMPAÑAS FAMILIARES                  -->
+    <!-- =================================================================== -->
+    <section
+      id="panel-familias"
+      class="view-section"
+      role="tabpanel"
+      aria-labelledby="tab-familias"
+      hidden
+    >
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Salud Familiar · Protección preventiva</span>
+          <h2>Campañas Familiares y Control de Vacunación</h2>
+          <p class="section-lead">
+            Selecciona a un integrante de tu familia para validar automáticamente su esquema de edad y requisitos.
+          </p>
+        </div>
+      </div>
+
+      <!-- SELECTOR DE PERFIL FAMILIAR -->
+      <div class="family-selector-section">
+        <h3 class="subsection-title">1. Selecciona el perfil familiar</h3>
+        <div class="family-cards" role="radiogroup" aria-label="Integrantes de la familia">
+          <button
+            type="button"
+            class="family-card active"
+            role="radio"
+            aria-checked="true"
+            data-member="mateo"
+          >
+            <div class="family-avatar" aria-hidden="true">M</div>
+            <div class="family-info">
+              <strong>Mateo, 4 años</strong>
+              <span>Esquema Preescolar · Grupo O+</span>
+              <span class="status-pill eligible">Elegible: Vacunación Infantil</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="family-card"
+            role="radio"
+            aria-checked="false"
+            data-member="sofia"
+          >
+            <div class="family-avatar family-avatar-alt" aria-hidden="true">S</div>
+            <div class="family-info">
+              <strong>Sofía, 12 años</strong>
+              <span>Esquema Adolescente · Grupo A+</span>
+              <span class="status-pill adaptive">Elegible: Refuerzo Adolescente</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- MÓDULO INTERFAZ CONTEXTUAL: ASISTENTE CONTEXTUAL DE CAMPAÑAS (30% VERDE) -->
+      <aside class="contextual-module" id="contextual-assistant" aria-live="polite">
+        <div class="contextual-header">
+          <div class="contextual-title-group">
+            <span class="assistant-badge">Asistente Contextual de Campañas</span>
+            <h3>Validación automática de compatibilidad clínica</h3>
+          </div>
+          <button type="button" class="btn-link-restore" id="btn-restore-alert" hidden>
+            Mostrar alerta silenciosa
+          </button>
+        </div>
+
+        <div id="contextual-alert-body" class="contextual-body">
+          <div class="alert-box-contextual" id="contextual-alert-box">
+            <div class="alert-icon" aria-hidden="true">!</div>
+            <p id="contextual-alert-text">
+              <strong>Compatibilidad confirmada para Mateo (4 años):</strong> Han transcurrido 14 meses desde su última dosis. Apto para refuerzo DPT, APO y segunda dosis SPR sin contraindicaciones registradas.
+            </p>
+          </div>
+
+          <div class="contextual-controls">
+            <button
+              type="button"
+              class="btn btn-green-solid"
+              id="btn-review-data"
+              aria-expanded="false"
+              aria-controls="family-data-panel"
+            >
+              Revisar datos
+            </button>
+            <button
+              type="button"
+              class="btn btn-green-outline"
+              id="btn-mute-alert"
+            >
+              Silenciar alerta
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel desplegable: Revisar datos del menor -->
+        <div id="family-data-panel" class="family-data-panel" hidden>
+          <h4>Ficha clínica resumida de <span id="drawer-member-name">Mateo</span></h4>
+          <div class="data-grid" id="drawer-member-details">
+            <!-- Completado dinámicamente -->
+          </div>
+          <label class="checkbox-row inline-confirm">
+            <input type="checkbox" id="confirm-no-allergies" checked />
+            <span>Confirmo que los datos de peso, vacunas previas y alergias están actualizados.</span>
+          </label>
+        </div>
+      </aside>
+
+      <!-- FICHA DE JORNADA DE VACUNACIÓN INFANTIL -->
+      <article class="campaign-card" aria-labelledby="campaign-title">
+        <div class="campaign-top">
+          <div class="verified-seal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L4 5V11.09C4 16.14 7.41 20.85 12 22C16.59 20.85 20 16.14 20 11.09V5L12 2ZM10 17L6 13L7.41 11.59L10 14.17L16.59 7.58L18 9L10 17Z" fill="currentColor" />
+            </svg>
+            <span>Campaña Oficial Verificada · Red Salud al Día</span>
+          </div>
+          <span class="quota-alert-badge" id="campaign-quota-badge">¡Quedan 14 cupos familiares!</span>
+        </div>
+
+        <h3 id="campaign-title">Jornada de Vacunación Infantil y Protección Familiar</h3>
+        <p class="campaign-subtitle" id="campaign-dynamic-protocol">
+          Protocolo asignado: <strong>Refuerzo Preescolar (4 años) — DPT, Polio Oral (APO) y SPR</strong>. Atención sin costo con cobertura integral.
+        </p>
+
+        <div class="campaign-meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Fecha y horario</span>
+            <strong>Sábado, 08:30 a. m. - 01:00 p. m.</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Lugar de atención</span>
+            <strong>Centro Preventivo San Isidro · Módulo Pediátrico</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Costo de campaña</span>
+            <strong>S/ 0.00 (Cubierto 100%)</strong>
+          </div>
+        </div>
+
+        <!-- Checklist de requisitos previos -->
+        <div class="checklist-box">
+          <h4>Checklist de requisitos previos (marca antes de inscribir):</h4>
+          <ul class="checklist-list" id="campaign-checklist">
+            <li>
+              <label class="checkbox-row">
+                <input type="checkbox" class="prereq-check" checked />
+                <span>Documento de identidad (DNI físico o digital) del menor y del apoderado.</span>
+              </label>
+            </li>
+            <li>
+              <label class="checkbox-row">
+                <input type="checkbox" class="prereq-check" checked />
+                <span>Carné de vacunación anterior (físico o digital) para registro de dosis.</span>
+              </label>
+            </li>
+            <li>
+              <label class="checkbox-row">
+                <input type="checkbox" class="prereq-check" />
+                <span id="checklist-dynamic-item">El menor no ha presentado fiebre (&gt; 37.5 °C) en las últimas 24 horas.</span>
+              </label>
+            </li>
+          </ul>
+          <p id="checklist-warning" class="inline-warning" role="alert" hidden>
+            Por favor marca todos los requisitos previos para asegurar una atención rápida en el módulo.
+          </p>
+        </div>
+
+        <div class="campaign-actions">
+          <button type="button" class="btn btn-orange btn-large" id="btn-enroll-family">
+            Inscribir familiar
+          </button>
+        </div>
+
+        <!-- Comprobante de inscripción familiar -->
+        <div id="family-enrollment-receipt" class="receipt-green" role="status" aria-live="polite" hidden></div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 3: ADULTOS MAYORES - RESERVA FÁCIL                            -->
+    <!-- =================================================================== -->
+    <section
+      id="panel-mayores"
+      class="view-section senior-view"
+      role="tabpanel"
+      aria-labelledby="tab-mayores"
+      hidden
+    >
+      <div class="senior-header">
+        <div>
+          <span class="eyebrow-senior">Reserva Fácil · Letras grandes y pasos claros</span>
+          <h2>Saca tu cita médica sin complicaciones</h2>
+        </div>
+        <button type="button" class="btn btn-green-outline btn-senior-voice-trigger" id="btn-reopen-voice">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14ZM17.91 11C17.91 14.39 15.2 17.18 11.83 17.47V21H12.17H11.83V17.47C8.46 17.18 5.75 14.39 5.75 11H4C4 15.08 7.05 18.44 11 18.93V22H13V18.93C16.95 18.44 20 15.08 20 11H17.91Z" fill="currentColor" />
+          </svg>
+          Usar Asistente por Voz
+        </button>
+      </div>
+
+      <!-- NAVEGACIÓN LINEAL EN 2 PASOS -->
+      <ol class="stepper-senior" aria-label="Progreso de reserva en 2 pasos">
+        <li class="step-item active" id="step-indicator-1" aria-current="step">
+          <span class="step-number">1</span>
+          <span class="step-label">Paso 1: Datos</span>
+        </li>
+        <li class="step-connector" aria-hidden="true"></li>
+        <li class="step-item" id="step-indicator-2">
+          <span class="step-number">2</span>
+          <span class="step-label">Paso 2: Confirmar</span>
+        </li>
+      </ol>
+
+      <!-- MÓDULO EMERGENTE: ASISTENTE POR VOZ GUIADO (30% VERDE) -->
+      <div
+        id="voice-assistant-overlay"
+        class="voice-emergent-card"
+        role="region"
+        aria-labelledby="voice-assistant-title"
+      >
+        <div class="voice-card-header">
+          <span class="voice-badge">Asistente por Voz Guiado</span>
+          <button type="button" class="btn btn-white-contrast" id="btn-switch-to-form">
+            Cambiar a formulario
+          </button>
+        </div>
+
+        <h3 id="voice-assistant-title">¿Prefieres dictar tu cita hablando?</h3>
+        <p class="voice-instruction">
+          Toca el botón verde del micrófono y di tu <strong>número de DNI</strong> y <strong>para qué necesitas atención</strong>.
+        </p>
+
+        <div class="voice-controls-area">
+          <button
+            type="button"
+            class="btn-mic-large"
+            id="btn-simulated-mic"
+            aria-pressed="false"
+          >
+            <span class="mic-ring" aria-hidden="true"></span>
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14ZM17.91 11C17.91 14.39 15.2 17.18 11.83 17.47V21H13V18.93C16.95 18.44 20 15.08 20 11H17.91Z" fill="currentColor" />
+            </svg>
+            <span id="mic-btn-label">Tocar para hablar</span>
+          </button>
+        </div>
+
+        <div class="transcript-box" aria-live="polite">
+          <span class="transcript-label">Lo que escuchamos en pantalla:</span>
+          <p id="voice-transcript-text" class="transcript-text">
+            "Presiona el botón de arriba para empezar a dictar..."
+          </p>
+        </div>
+      </div>
+
+      <!-- PASO 1: FORMULARIO CORTO Y CLARO -->
+      <div id="senior-step-1" class="senior-card-box">
+        <h3>Paso 1: Escribe tus datos básicos</h3>
+
+        <form id="senior-form" novalidate>
+          <div class="senior-field">
+            <label for="senior-dni">1. Escribe los 8 números de tu DNI</label>
+            <input
+              type="text"
+              id="senior-dni"
+              class="senior-input"
+              inputmode="numeric"
+              pattern="[0-9]{8}"
+              maxlength="8"
+              placeholder="Ejemplo: 08451923"
+              autocomplete="off"
+              required
+            />
+            <div class="dni-helper-row">
+              <span id="dni-counter" class="dni-counter">0 de 8 números</span>
+              <div class="demo-dni-pills">
+                <span>Probar DNI rápido:</span>
+                <button type="button" class="demo-dni-btn" data-dni="08451923">08451923</button>
+                <button type="button" class="demo-dni-btn" data-dni="10293847">10293847</button>
+              </div>
+            </div>
+            <p id="senior-dni-error" class="senior-error" role="alert" hidden>
+              Por favor escribe los 8 números completos de tu DNI.
+            </p>
+          </div>
+
+          <!-- Autocompletado de nombre al completar 8 dígitos -->
+          <div id="senior-autocompleted-box" class="senior-name-card" aria-live="polite" hidden>
+            <span class="verified-check">✓ Persona identificada automáticamente</span>
+            <p class="senior-full-name" id="senior-full-name">—</p>
+            <p class="senior-center-assigned" id="senior-center-assigned">Centro cercano: Sede Miraflores</p>
+          </div>
+
+          <div class="senior-field">
+            <label for="senior-reason">2. ¿Para qué te quieres atender?</label>
+            <select id="senior-reason" class="senior-input">
+              <option value="Chequeo general de salud">Chequeo general de salud</option>
+              <option value="Control de presión o azúcar">Control de presión o azúcar</option>
+              <option value="Dolor de huesos o articulaciones">Dolor de huesos o articulaciones</option>
+              <option value="Revisión de la vista">Revisión de la vista</option>
+            </select>
+          </div>
+
+          <div class="senior-field">
+            <label for="senior-time">3. ¿A qué hora prefieres venir?</label>
+            <select id="senior-time" class="senior-input">
+              <option value="Mañana a las 09:00 a. m.">Mañana a las 09:00 a. m. (Sin espera)</option>
+              <option value="Mañana a las 10:30 a. m.">Mañana a las 10:30 a. m.</option>
+              <option value="Mañana a las 04:00 p. m.">Mañana a las 04:00 p. m.</option>
+            </select>
+          </div>
+
+          <div class="senior-actions-row">
+            <button type="submit" class="btn btn-green-solid btn-senior-xlarge" id="btn-go-step-2">
+              Continuar al Paso 2 →
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- PASO 2: CONFIRMAR CITA -->
+      <div id="senior-step-2" class="senior-card-box" hidden>
+        <h3>Paso 2: Revisa y confirma tu cita</h3>
+        <p class="senior-review-intro">Mira que todo esté correcto antes de apretar el botón naranja:</p>
+
+        <dl class="senior-summary-list">
+          <div class="summary-row">
+            <dt>Nombre completo:</dt>
+            <dd id="summary-senior-name">—</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Número de DNI:</dt>
+            <dd id="summary-senior-dni">—</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Motivo de atención:</dt>
+            <dd id="summary-senior-reason">—</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Día y hora:</dt>
+            <dd id="summary-senior-time">—</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Lugar:</dt>
+            <dd>Sede Miraflores · Piso 1 (Acceso sin escaleras)</dd>
+          </div>
+        </dl>
+
+        <div class="senior-confirm-controls">
+          <button type="button" class="btn btn-green-outline btn-senior-large" id="btn-back-step-1">
+            ← Corregir mis datos
+          </button>
+          <button type="button" class="btn btn-orange btn-senior-xlarge" id="btn-confirm-senior">
+            Confirmar mi cita
+          </button>
+        </div>
+
+        <!-- COMPROBANTE VERDE CLARO TRAS CONFIRMAR -->
+        <div id="senior-receipt" class="senior-receipt-box" role="status" aria-live="polite" hidden>
+          <div class="receipt-icon-check" aria-hidden="true">✓</div>
+          <h4>¡Tu turno está reservado!</h4>
+          <p id="senior-receipt-details" class="receipt-details-text"></p>
+          <p class="receipt-note">
+            No necesitas imprimir nada. Solo muestra tu DNI en la entrada 10 minutos antes.
+          </p>
+          <button type="button" class="btn btn-green-solid btn-senior-large" id="btn-senior-reset">
+            Reservar otra cita
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Salud al Día</strong> · Plataforma accesible de atención preventiva y citas médicas.</p>
+      <p>Línea gratuita de ayuda telefónica: <strong>(01) 555-0190</strong></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
